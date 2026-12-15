@@ -126,7 +126,7 @@ function getHomeHTML() {
     <section class="content-section bio">
       <small>CURRICULUM VITAE &nbsp; / &nbsp; 02</small>
       <h2>Engineer & designer</h2>
-      <p>I’m a third-year Software Engineering student at ITMO University. I build web apps and work with databases. Away from the code editor, I’m usually behind a camera or learning to model in Blender.</p>
+      <p>My actual full name is Daria Pugina. I've been studying Software Engineering for 3 years in ITMO University, Russia. Besides all the hardskills of Full-Stack Developer I'm mastering my visual skills in design, photography and 3D.</p>
     </section>
 
     <section class="content-section skills-section">
@@ -134,7 +134,7 @@ function getHomeHTML() {
       <div class="skills-grid">
         <div class="skill-card"><h3>PROGRAMMING</h3><div class="skill-list"><span>C#</span><span>C</span><span>Python</span><span>JavaScript</span><span>CSS</span></div></div>
         <div class="skill-card"><h3>BACKEND</h3><div class="skill-list"><span>ASP.NET</span><span>PostgreSQL</span><span>Docker</span><span>Grafana</span><span>Nginx</span></div></div>
-        <div class="skill-card skill-card-pink"><h3>CREATIVE</h3><div class="skill-list"><span>Blender</span><span>Unity</span><span>Figma</span><span>Photoshop</span><span>Lightroom</span></div></div>
+        <div class="skill-card skill-card-pink"><h3>CREATIVE</h3><div class="skill-list"><span>Unity</span><span>Figma</span><span>Photoshop</span><span>Lightroom</span></div></div>
       </div>
     </section>
 
