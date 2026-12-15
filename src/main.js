@@ -34,11 +34,13 @@ function renderApp() {
   window.scrollTo({top:0, behavior:'instant'});
 }
 
+window.addEventListener('hashchange', renderApp);
+
+// Session intro lives outside the routed #app.
 function showIntro() {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     try {
-      if (localStorage.getItem('darla:intro')) return;
-      localStorage.setItem('darla:intro', 'seen');
+      if (sessionStorage.getItem('darla:intro')) return;
+      sessionStorage.setItem('darla:intro', 'seen');
     } catch { /* Storage disabled: show once per document. */ }
     document.body.insertAdjacentHTML('beforeend', getLoadingScreenHTML());
     const animalFacts = [
@@ -49,11 +51,11 @@ function showIntro() {
     ];
     document.querySelector('#animal-fact').textContent = animalFacts[Math.floor(Math.random() * animalFacts.length)];
     const intro = document.querySelector('#loading-screen');
-    intro.onclick = () => intro.remove();
-    setTimeout(() => intro.remove(), 2000);
+    const dismiss = () => intro.remove();
+    intro.onclick = dismiss;
+    window.addEventListener('pagehide', dismiss, { once: true });
+    setTimeout(dismiss, 3000);
 }
-
-window.addEventListener('hashchange', renderApp);
 
 // ========================================
 // HTML GENERATORS
@@ -73,16 +75,24 @@ function getLoadingScreenHTML() {
 }
 
 function getHeaderHTML(currentHash) {
+  const date = new Date().toLocaleDateString('en-GB');
   const navItem = (path, name) => 
     `<a href="${path}" class="${currentHash === path ? 'active-link' : ''}">${name}</a>`;
 
   return `<header class="site-header">
     <nav class="navigation">
-      ${navItem('#/', 'home')}
-      ${navItem('#/portfolio', 'portfolio')}
-      <a class="brand" href="#/">Daria Pugina</a>
-      ${navItem('#/life', 'life')}
-      ${navItem('#/contacts', 'contacts')}
+      <div class="nav-links">
+        ${navItem('#/', 'home')}
+        ${navItem('#/portfolio', 'portfolio')}
+      </div>
+      <div class="masthead">
+        <a class="brand" href="#/">Daria Pugina</a>
+        <span class="date-stamp">${date}</span>
+      </div>
+      <div class="nav-links">
+        ${navItem('#/life', 'life')}
+        ${navItem('#/contacts', 'contacts')}
+      </div>
     </nav>
   </header>`;
 }
@@ -165,7 +175,15 @@ function getPortfolioHTML() {
     { name: 'IceBreaker App', date: 'October 2026', desc: 'Service to get to know each other better. Developed with C# and ASP.NET, using PostgreSQL and Docker.', img: 'icebreaker app pic.jpg', link: 'https://github.com/ddarlaa/IceBreakerApp/tree/laba5' },
     { name: 'ITMO Sailing SMM', date: 'Summer 2026', desc: 'Content plan, designs, and texts for ITMO Sailing Club Telegram channel. 350+ subscribers.', img: 'smm proof.jpg', link: 'https://t.me/sailingclub_itmo' },
     { name: 'Personal Blog (Hugo)', date: 'August 2026', desc: 'Hugo site with a blog and several small JS projects. HTML, CSS, JavaScript.', img: 'blogging.jpg', link: 'https://ddarlaa.github.io/front_laba2/blog/' },
-    { name: 'Photo Tech Presentation', date: 'September 2026', desc: 'Research presentation on modern photography technologies.', img: 'about-photo.jpg', link: '#' }
+    {
+      name: 'Notiva',
+      date: 'December 2026',
+      desc: 'A mobile application for students. As part of an international development team, I worked on backend architecture, database design, authentication and secure data access using Supabase and PostgreSQL.',
+      technologies: ['Flutter', 'Dart', 'Supabase', 'PostgreSQL', 'GitHub Actions'],
+      img: 'notiva-cover.svg',
+      link: 'https://github.com/ddarlaa/Notiva-project',
+      linkLabel: 'View repository'
+    }
   ];
 
   return `
@@ -178,7 +196,8 @@ function getPortfolioHTML() {
             <img src="${BASE_URL}images/${p.img}" alt="${p.name}">
             <h3>${p.name}</h3>
             <p>${p.desc}</p>
-            ${p.link === '#' ? '<small>Presentation · preview only</small>' : `<a href="${p.link}" class="ink" target="_blank" rel="noopener">View ${p.link.includes('github.com/') ? 'source' : 'project'} ↗</a>`}
+            ${p.technologies ? `<div class="skill-list">${p.technologies.map(tech => `<span>${tech}</span>`).join('')}</div>` : ''}
+            <a href="${p.link}" class="ink" target="_blank" rel="noopener">${p.linkLabel ?? (p.link.includes('github.com/') ? 'View source' : 'View project')} ↗</a>
           </article>
         `).join('')}
       </div>

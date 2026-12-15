@@ -8,15 +8,14 @@
 @font-face { font-family: "Kom-post"; src: url("/fonts/kom-post.ttf") format("truetype"); font-weight: 400; font-style: normal; }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
-#loading-screen { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; background: #f7e9ed; opacity: 1; visibility: visible; transition: opacity .6s ease, visibility .6s ease; }
-#loading-screen.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+#loading-screen { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; background: #f7e9ed; }
 .loading-content { width: min(500px, 80%); }
 .loading-label, .loading-hint { color: #e94f87; font-size: 14px; }
 .loading-label { font-weight: 700; margin-bottom: 40px; }
 #animal-fact { font-size: 28px; font-weight: 700; max-width: 500px; margin-bottom: 12px; }
 .loading-hint { text-transform: lowercase; margin-bottom: 30px; }
 .loading-bar { width: 100%; height: 4px; background: #ddd; overflow: hidden; }
-.loading-bar-progress { width: 40%; height: 100%; background: #e94f87; animation: loading 1.8s ease forwards; }
+.loading-bar-progress { height: 100%; background: #e94f87; animation: loading 2.9s ease forwards; }
 @keyframes loading { from { width: 0; } to { width: 100%; } }
 
 :root {
@@ -26,6 +25,13 @@
   --shadow:1px 5px 12px #37212036;
   --serif:Georgia,'Times New Roman',serif;
 }
+html {
+  cursor: url('data:image/svg+xml;utf8,<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="8" fill="%23e94f87" opacity="0.8"/></svg>') 12 12, auto;
+}
+a,button {
+  cursor: url('data:image/svg+xml;utf8,<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="8" fill="%23111" opacity="0.8"/></svg>') 12 12, pointer;
+}
+input,textarea { cursor:text }
 body {
   background:#f6efd9;
   color:#241c19;
@@ -41,7 +47,11 @@ a:hover,.active-link { color:var(--blue); text-decoration:underline; text-underl
 main,header,footer { width:min(90%,1160px); margin:auto }
 main { min-height:72vh }
 .navigation,footer { display:flex;align-items:center;gap:4vw;padding:30px 0 }
-.navigation { font:15px var(--serif);text-transform:uppercase }
+.navigation { display:grid;grid-template-columns:1fr auto 1fr;font:15px var(--serif);text-transform:uppercase }
+.nav-links { display:flex;gap:4vw }
+.nav-links:last-child { justify-content:flex-end }
+.masthead { text-align:center }
+.date-stamp { display:block;width:fit-content;margin:7px auto 0;padding:2px 7px;border:1px solid;border-radius:3px;color:#a8335a;font:bold 13px monospace;letter-spacing:.08em;transform:rotate(-4deg) }
 .brand { margin:auto;text-transform:none;font-size:34px;letter-spacing:-1.5px }
 footer { justify-content:space-between;border-top:1px solid;margin-top:80px;font-size:13px }
 small,.project-date-badge,dt { font:12px/1.4 monospace;letter-spacing:.06em;text-transform:uppercase }
@@ -57,7 +67,7 @@ em,.ink { color:var(--blue);font-style:italic }
 .hero::before { content:'D.P.   /   PORTFOLIO';white-space:pre;font:13px monospace;position:absolute;bottom:99%;padding:12px 35px 6px 20px;background:var(--pink);border-radius:9px 24px 0 0 }
 .dossier,.snapshot,.postcard,.project-card,#letter,.notes article { background:var(--paper);box-shadow:var(--shadow) }
 .dossier {
-  position:absolute;left:26%;top:5%;width:49%;height:90%;padding:4%;
+  position:absolute;left:24%;top:5%;width:48%;height:90%;padding:4% 14% 4% 4%;
   transform:rotate(-3deg);box-shadow:-18px 12px #b5cce4,var(--shadow);
 }
 .dossier h1 { font-size:clamp(80px,8vw,118px) }
@@ -66,10 +76,9 @@ dt,dd { padding:8px 0;border-top:1px dotted;align-content:center }
 dd { font:italic 20px var(--serif) }
 .snapshot { padding:12px 12px 18px;display:block;text-align:center;font:italic 25px var(--serif);transform:rotate(-7deg);position:relative;transition:transform .25s }
 .snapshot img,.project-card img { width:100%;aspect-ratio:1;object-fit:cover;display:block;margin-bottom:14px }
-.hero .snapshot { position:absolute;width:28% }
-.rear { left:2%;bottom:8%;transform:rotate(-12deg) }
-.portrait { right:4%;top:4%;transform:rotate(9deg) }
-.portrait img { filter:grayscale(1) }
+.hero .snapshot { position:absolute }
+.rear { width:26%;left:0;bottom:8%;transform:rotate(-12deg) }
+.portrait { width:36.4%;right:0;top:7%;transform:rotate(9deg) }
 .snapshot::before,.notes article::before { content:'';position:absolute;top:-12px;left:32%;width:36%;height:30px;background:#f7df98b8;transform:rotate(-5deg);z-index:1 }
 .snapshot:hover,.snapshot:focus-visible { transform:rotate(0) scale(1.04);z-index:2 }
 .content-section { padding:42px 0;border-top:1px solid }
@@ -94,7 +103,7 @@ dd { font:italic 20px var(--serif) }
 .stamp { width:105px;aspect-ratio:.81;object-fit:cover;border:5px dashed white;box-shadow:0 0 0 1px #888;transform:rotate(7deg);margin:0 0 24px auto;display:block }
 .addresses { border-left:1px solid;padding-left:12%;align-self:center }
 .addresses a { display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;padding:16px 0;border-bottom:1px dotted }
-button { display:block;margin-top:18px;border:0;background:var(--blue);color:white;font:inherit;padding:10px 20px;border-radius:30px;cursor:pointer }
+button { display:block;margin-top:18px;border:0;background:var(--blue);color:white;font:inherit;padding:10px 20px;border-radius:30px }
 button:hover { background:#241c19 }
 .album,.wall { text-align:center;padding:48px 5% }
 .photos { margin:60px auto }
@@ -111,20 +120,23 @@ textarea { height:110px }
 .notes article p { white-space:pre-wrap;font:italic 26px/1.2 var(--serif);margin:10px 0 24px }
 #cards:empty::after { content:"Your note goes here ♡";align-self:center;font:italic 28px var(--serif);text-align:center;border:2px dashed;padding:54px 10px;transform:rotate(4deg) }
 @media(max-width:950px){
-  .dossier { left:22%;width:58% }
-  .portrait { right:2% }
-  .rear { left:0 }
+  .dossier { left:21%;width:51% }
+  .rear { font-size:18px;text-align:left }
+  .dossier h1 { font-size:9vw }
+  .dossier dl { grid-template-columns:32% 1fr }
+  .dossier dd { font-size:17px }
   .notes,.skills-grid { grid-template-columns:repeat(2,minmax(0,1fr)) }
   .postcard { gap:3%;padding:4% }
   .addresses { padding-left:6% }
 }
 @media(max-width:740px){
-  .navigation { flex-wrap:wrap;justify-content:space-between;gap:16px 4px;font-size:13px;padding:18px 0 }
-  .brand { order:-1;width:100%;text-align:center }
+  .navigation { display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 4px;font-size:13px;padding:18px 0 }
+  .nav-links { display:contents }
+  .masthead { order:-1;width:100% }
   .hero { height:auto;padding:26px 6% 0;margin-bottom:66px }
   .dossier { position:relative;left:auto;width:100%;height:auto;padding:7%;box-shadow:-7px 8px #b5cce4,var(--shadow);transform:rotate(-2deg) }
-  .dossier h1 { font-size:clamp(48px,13vw,80px) }
-  .hero .portrait { width:39%;top:14px;right:0; font-size:16px }
+  .dossier h1 { font-size:clamp(40px,12vw,80px);min-height:calc(49vw + 24px) }
+  .hero .portrait { width:51%;top:calc(66px + 5vw);right:0;font-size:16px }
   .hero .rear { position:relative;display:block;width:55%;margin:12px auto -15px;transform:rotate(-6deg);font-size:18px }
   .hero { display:flex;flex-direction:column }
   .rear { order:2 }
@@ -132,7 +144,7 @@ textarea { height:110px }
   .snapshot img { margin-bottom:6px }
   dt { font-size:10px }
   dd { font-size:17px }
-  dl { grid-template-columns:30% 1fr }
+  .dossier dl { grid-template-columns:max(62px,30%) 1fr }
   .skills-grid,.notes,.portfolio-grid-page,.education-item,.postcard { grid-template-columns:100%;gap:24px }
   .postcard { padding:7%;box-shadow:6px 10px var(--pink),var(--shadow);transform:rotate(-1deg);width:98% }
   .postcard em { display:block }
